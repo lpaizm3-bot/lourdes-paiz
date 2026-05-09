@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Reciclaje 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2ecc71; --secondary: #3498db; --dark: #2c3e50; --light: #ecf0f1;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; color: var(--dark); margin: 0; }
+        .header { background: var(--primary); color: white; padding: 2rem; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .container { max-width: 1100px; margin: 20px auto; padding: 0 20px; }
+        
+        /* Dashboard Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--primary); }
+        
+        /* Tabla Estilizada */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.9rem; }
+        th { background: #f8f9fa; color: #7f8c8d; text-align: left; padding: 10px; border-bottom: 2px solid #eee; }
+        td { padding: 12px 10px; border-bottom: 1px solid #eee; }
+        
+        .badge { padding: 5px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; }
+        .badge-green { background: #eafaf1; color: #2ecc71; }
+        .badge-blue { background: #ebf5fb; color: #3498db; }
+        
+        /* Inputs Presupuesto */
+        input[type="number"] { width: 70px; padding: 5px; border: 1px solid #ddd; border-radius: 5px; }
+        .total-box { background: var(--dark); color: white; padding: 15px; border-radius: 10px; margin-top: 15px; text-align: right; }
+        .total-box span { font-size: 1.5rem; color: var(--primary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>♻️ Plan de Acción: Reciclaje Creativo</h1>
+    <p>Organización por Edades y Gestión de Recursos</p>
+</div>
+
+<div class="container">
+    <div class="grid">
+        <div class="card" style="grid-column: span 2;">
+            <h3>👥 Equipo y Metodología</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Grupo</th>
+                        <th>Edad</th>
+                        <th>Responsable</th>
+                        <th>Tipo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pequeños</td>
+                        <td>2-5 años</td>
+                        <td>Cintia y Rocío</td>
+                        <td><span class="badge badge-green">Lúdico</span></td>
+                    </tr>
+                    <tr>
+                        <td>Niños</td>
+                        <td>6-10 años</td>
+                        <td>Alexa y Sofía</td>
+                        <td><span class="badge badge-green">Circuitos</span></td>
+                    </tr>
+                    <tr>
+                        <td>Preadolescentes</td>
+                        <td>11-13 años</td>
+                        <td>Ana</td>
+                        <td><span class="badge badge-blue">Interactiva</span></td>
+                    </tr>
+                    <tr>
+                        <td>Adolescentes</td>
+                        <td>14-17 años</td>
+                        <td>Angela</td>
+                        <td><span class="badge badge-blue">Digital/Debate</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>📝 Actividades Clave</h3>
+            <div style="border-left: 3px solid var(--primary); padding-left: 10px; margin-bottom: 15px;">
+                <strong>Bloque A (3-10 años)</strong>
+                <p style="font-size: 0.85rem; color: #666;">Identificación de residuos con juegos de botes de colores.</p>
+            </div>
+            <div style="border-left: 3px solid var(--secondary); padding-left: 10px;">
+                <strong>Bloque B (11-17 años)</strong>
+                <p style="font-size: 0.85rem; color: #666;">Charla 3R, proyección de video e impacto ambiental.</p>
+            </div>
+        </div>
+
+        <div class="card" style="grid-column: span 3;">
+            <h3>💰 Calculadora de Presupuesto (Estimado)</h3>
+            <p>Ingresa los precios para calcular el costo total automáticamente:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Cantidad</th>
+                        <th>Precio Unitario</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Hojas de colores</td>
+                        <td>2 paq.</td>
+                        <td><input type="number" class="price" value="0" oninput="calc()"></td>
+                        <td class="sub">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Cartulinas</td>
+                        <td>10 un.</td>
+                        <td><input type="number" class="price" value="0" oninput="calc()"></td>
+                        <td class="sub">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Silicón</td>
+                        <td>2 un.</td>
+                        <td><input type="number" class="price" value="0" oninput="calc()"></td>
+                        <td class="sub">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Impresiones</td>
+                        <td>50 un.</td>
+                        <td><input type="number" class="price" value="0" oninput="calc()"></td>
+                        <td class="sub">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="total-box">
+                Presupuesto Total Estimado: $<span id="final-total">0.00</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calc() {
+        const prices = document.querySelectorAll('.price');
+        const subs = document.querySelectorAll('.sub');
+        // Cantidades fijas según tu plan
+        const qtys = [2, 10, 2, 50]; 
+        let total = 0;
+
+        prices.forEach((input, index) => {
+            let subtotal = input.value * qtys[index];
+            subs[index].innerText = subtotal.toFixed(2);
+            total += subtotal;
+        });
+
+        document.getElementById('final-total').innerText = total.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
